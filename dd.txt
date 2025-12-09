@@ -1,0 +1,27 @@
+Loading Data...
+Classes detected: ['Healthy', 'Tumor']
+Starting CNN Training...
+Epoch [1/10] Loss: 0.4982
+Epoch [2/10] Loss: 0.3300
+Epoch [3/10] Loss: 0.2620
+Epoch [4/10] Loss: 0.2221
+Epoch [5/10] Loss: 0.1862
+Epoch [6/10] Loss: 0.1528
+Epoch [7/10] Loss: 0.1336
+Epoch [8/10] Loss: 0.1104
+Epoch [9/10] Loss: 0.0917
+Epoch [10/10] Loss: 0.0809
+
+Extracting features for hybrid training...
+Extracting features from CNN...
+Extracting features from CNN...
+
+Training KNN (k=5)...
+KNN Accuracy: 0.9708939708939709
+
+Training K-Means (clusters=2)...
+K-Means Accuracy: 0.9391891891891891
+
+--- Final Results ---
+KNN Accuracy: 0.9709
+K-Means Accuracy: 0.9392
