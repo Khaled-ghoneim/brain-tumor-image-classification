@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local data and runtime state
+/Dataset/
+/database.db
+/database.db-shm
+/database.db-wal
+/mlflow.db
+/mlflow.db-shm
+/mlflow.db-wal
+/mlartifacts/
+/mlruns/
+/static/uploads/*
+!/static/uploads/.gitkeep
+# Keep datasets and all generated model artifacts out of Git.
+/src/models/baselines/
+/src/models/two_stage_mri/
+/src/models/modality/
+/src/models/*.pth
+/src/models/*.joblib
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

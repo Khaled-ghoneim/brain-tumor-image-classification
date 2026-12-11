@@ -3,13 +3,12 @@ import torch
 import numpy as np
 import joblib
 import os
-from dataset import get_dataloaders
-from model_code.cnn import train_cnn, get_features_and_labels, CNN
-from model_code.knn import train_knn
-from model_code.kmeans_classifier import train_kmeans
+from src.dataset import get_dataloaders
+from src.modeling.training.legacy import train_cnn, get_features_and_labels
+from src.modeling.training.classical import train_knn, train_kmeans
 
-from config import (
-    MODEL_SAVE_PATH, KNN_SAVE_PATH, KMEANS_SAVE_PATH,
+from src.config import (
+    MODEL_SAVE_PATH, KNN_SAVE_PATH, KMEANS_SAVE_PATH, MODELS_DIR,
     DEVICE, KNN_NEIGHBORS
 )
 
@@ -17,6 +16,7 @@ NUM_CLASSES_FILE = os.path.join(os.path.dirname(MODEL_SAVE_PATH), "num_classes.t
 
 
 def main():
+    os.makedirs(MODELS_DIR, exist_ok=True)
     # 1. Prepare Data
     print("Loading Data...")
     train_loader, test_loader, classes = get_dataloaders()
@@ -36,6 +36,8 @@ def main():
     # Save num_classes so loader can reconstruct architecture
     with open(NUM_CLASSES_FILE, "w") as f:
         f.write(str(current_num_classes))
+    with open(os.path.join(os.path.dirname(MODEL_SAVE_PATH), "classes.txt"), "w") as f:
+        f.write("\n".join(classes))
     print(f"Wrote num_classes ({current_num_classes}) to {NUM_CLASSES_FILE}")
 
     # 3. Extract Features for Hybrid Models

@@ -1,0 +1,153 @@
+:root {
+    --primary: #2563eb;
+    /* Trustworthy Medical Blue */
+    --secondary: #64748b;
+    /* Professional Grey */
+    --success: #059669;
+    /* Clean Green */
+    --danger: #dc2626;
+    /* Alert Red */
+    --bg-body: #f8fafc;
+    /* Very light grey background */
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    margin: 0;
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+/* Main Dashboard Card */
+.container {
+    background: white;
+    width: 90%;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* Header Bar */
+.header-nav {
+    background: #ffffff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    font-size: 1.2rem;
+}
+
+/* Form Layout */
+.main-content {
+    padding: 2rem;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* Input Styling */
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Image Display Area */
+.display-panel {
+    background: #f1f5f9;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    border: 2px dashed #cbd5e1;
+}
+
+.uploaded-img {
+    max-width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Result Badge */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-safe {
+    background: #d1fae5;
+    color: var(--success);
+}
+
+.status-danger {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+.scan-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; width: 100%; padding: 1rem; }
+.scan-comparison h3 { color: #475569; font-size: .9rem; margin: 0 0 .6rem; }
+.medical-note, .error-message { font-size: .85rem; line-height: 1.5; margin-top: 1rem; }
+.medical-note { color: #7c2d12; }
+.error-message { color: #b91c1c; }
+input[type="file"] { max-width: 100%; }

@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 from PIL import Image
-from config import IMAGE_SIZE # ADDED IMPORT for config
+from src.config import IMAGE_SIZE # ADDED IMPORT for config
 
 def preprocess_image(img_path_or_bytes, img_size=IMAGE_SIZE[0]): # FIXED: Use config value
     """
@@ -44,6 +44,21 @@ def kmeans_segmentation(img_path, n_clusters=3):
     segmented = centers[labels.flatten()]
     segmented = segmented.reshape(img_rgb.shape)
     return img_rgb, segmented
+
+
+def save_segmentation_overlay(image_path, mask, output_path):
+    """Blend a binary model mask with the source image at its original size."""
+    image = Image.open(image_path).convert("RGB")
+    mask = np.asarray(mask)
+    if mask.shape != (image.height, image.width):
+        raise ValueError("Segmentation mask is not aligned with the original image")
+
+    base = np.asarray(image).astype(np.float32)
+    tumor_pixels = mask > 0
+    overlay = base.copy()
+    red = np.array([255.0, 40.0, 40.0], dtype=np.float32)
+    overlay[tumor_pixels] = 0.55 * base[tumor_pixels] + 0.45 * red
+    Image.fromarray(np.clip(overlay, 0, 255).astype(np.uint8)).save(output_path)
 
 
 def apply_hist_equalization(img_path):

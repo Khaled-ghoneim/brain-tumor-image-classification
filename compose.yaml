@@ -1,0 +1,17 @@
+services:
+  brain-tumor-app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-local-development-change-me}
+      DATABASE_PATH: /app/data/database.db
+      PORT: 5000
+    volumes:
+      - app-data:/app/static/uploads
+      - app-database:/app/data
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  app-database:

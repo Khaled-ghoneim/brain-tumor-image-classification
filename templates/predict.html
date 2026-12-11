@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="header-nav">
+    <div class="brand">MED-AI <span style="font-weight: 300; color: #94a3b8;">| Diagnostic Suite</span></div>
+    <div>
+        <span style="margin-right: 15px; font-size: 0.9rem; color: #64748b;">User: <strong>{{ username }}</strong></span>
+        <a href="/logout" style="color: var(--danger); text-decoration: none; font-size: 0.8rem; font-weight: bold;">Sign Out</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="grid-layout">
+
+        <div class="controls">
+            <h2 style="margin-bottom: 5px;">Scan Analysis</h2>
+            <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 25px;">Upload a brain scan for an experimental classification, or a known FLAIR MRI slice for a pretrained segmentation preview.</p>
+
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>CT OR MRI IMAGE</label>
+                    <input type="file" name="image" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ANALYSIS</label>
+                    <select name="pipeline">
+                        <option value="cnn">Tumor presence classifier (CNN)</option>
+                        <option value="cnn_knn">Hybrid (CNN + KNN)</option>
+                        <option value="cnn_kmeans">Clustering (K-Means)</option>
+                        <option value="segmentation_flair">Tumor mask (pretrained FLAIR MRI model)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="confirm_flair" value="yes">
+                        I confirm this is one FLAIR MRI slice (required for segmentation)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">RUN EXPERIMENT</button>
+            </form>
+
+            {% if result %}
+            <div style="margin-top: 30px; padding: 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+                {% if modality_result %}
+                <label>MODALITY MODEL</label>
+                <div style="margin: 8px 0 16px; font-weight: 700; color: #1e293b;">{{ modality_result }}</div>
+                {% endif %}
+                <label>ANALYSIS FINDING</label>
+                <div style="margin: 10px 0;">
+                    <span class="badge {{ result_class }}">{{ result }}</span>
+                </div>
+                {% if confidence %}
+                <label>MODEL SCORE (NOT CLINICAL CONFIDENCE)</label>
+                <div style="font-size: 1.5rem; font-weight: 700; color: #1e293b;">{{ confidence }}</div>
+                {% endif %}
+            </div>
+            {% if mode_note %}<p class="medical-note">{{ mode_note }}</p>{% endif %}
+            {% endif %}
+            {% if modality_result and not result %}
+            <p class="medical-note">Modality model result: {{ modality_result }}. This exploratory model is not validated for patient use.</p>
+            {% endif %}
+        </div>
+
+        <div class="display-panel">
+            {% if uploaded_image %}
+                <div class="scan-comparison">
+                    <div><h3>Uploaded scan</h3><img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" class="uploaded-img"></div>
+                    {% if output_overlay %}<div><h3>{{ output_label }}</h3><img src="{{ url_for('static', filename='uploads/' + output_overlay) }}" class="uploaded-img"></div>{% endif %}
+                </div>
+                <p style="margin-top: 10px; font-size: 0.75rem; color: #94a3b8;">Uploaded image: {{ uploaded_image }}</p>
+            {% else %}
+                <div style="text-align: center; color: #94a3b8;">
+                    <svg style="width: 48px; height: 48px; margin-bottom: 10px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.587-1.587a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <p>No Image Uploaded</p>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if error %}<p class="error-message">{{ error }}</p>{% endif %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="header-nav" style="justify-content: center;">
+    <div class="brand">MED-AI <span style="font-weight: 300; color: #94a3b8;">| Secure Access</span></div>
+</div>
+
+<div class="main-content" style="max-width: 400px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="margin-bottom: 8px;">Welcome Back</h2>
+        <p style="color: #64748b; font-size: 0.9rem;">Please enter your credentials to access the diagnostic suite.</p>
+    </div>
+
+    {% if error %}
+        <div style="background: #fee2e2; color: #dc2626; padding: 10px; border-radius: 6px; margin-bottom: 20px; font-size: 0.85rem; text-align: center; border: 1px solid #fecaca;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form action="/login" method="POST">
+        <div class="form-group">
+            <label>USERNAME</label>
+            <input type="text" name="username" placeholder="e.g. dr_smith" required>
+        </div>
+
+        <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 10px;">SIGN IN</button>
+    </form>
+
+    <div style="margin-top: 25px; border-top: 1px solid #e2e8f0; padding-top: 20px; text-align: center;">
+        <p style="font-size: 0.85rem; color: #64748b;">New to the platform?</p>
+        <a href="/signup" style="color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem;">Create a Medical Account</a>
+    </div>
+</div>
+{% endblock %}
