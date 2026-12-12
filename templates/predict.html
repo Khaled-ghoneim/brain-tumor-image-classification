@@ -1,0 +1,132 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="app-frame">
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="NeuroScan home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                    <path d="M18 5v26M18 11c-2-5-9-5-10 1-4 1-5 7-1 9-2 5 2 9 7 8 2 0 3-1 4-3M18 11c2-5 9-5 10 1 4 1 5 7 1 9 2 5-2 9-7 8-2 0-3-1-4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 15h4m-7 7h6m9-7h4m-2 7h6M12 28l3-2m9 2-3-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="brand-name">Neuro<span>Scan</span></span>
+        </a>
+        <div class="topbar-meta"><span class="live-dot"></span> Research workspace</div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> BRAIN IMAGING · CLASSIFICATION</p>
+                <h1>Understand the scan,<br><span>one step at a time.</span></h1>
+                <p class="hero-copy">A staged model pipeline identifies the scan type, checks for a tumor, and classifies an MRI tumor subtype.</p>
+            </div>
+            <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span><span>For research and learning<br><strong>Not for clinical decisions</strong></span></div>
+        </section>
+
+        {% if error %}
+        <div class="alert" role="alert">
+            <span class="alert-icon" aria-hidden="true">!</span>
+            <div><strong>We couldn’t complete this prediction</strong><p>{{ error }}</p></div>
+        </div>
+        {% endif %}
+
+        <section class="workspace-grid" aria-label="Scan upload and pipeline overview">
+            <article class="panel upload-panel">
+                <div class="panel-heading">
+                    <div><p class="section-kicker">START HERE</p><h2>Upload a brain scan</h2></div>
+                    <span class="step-count">01 <span>/ 02</span></span>
+                </div>
+                <form id="upload-form" action="/" method="post" enctype="multipart/form-data">
+                    <label class="drop-zone" id="drop-zone" for="image">
+                        <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" required>
+                        <span class="upload-icon" aria-hidden="true">
+                            <svg viewBox="0 0 28 28" fill="none"><path d="M14 18V4m0 0L9 9m5-5 5 5M5 17v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="drop-title" id="drop-title">Drop your scan here</span>
+                        <span class="drop-subtitle" id="drop-subtitle">or <span>browse files</span> from your device</span>
+                        <span class="file-types">PNG · JPG · JPEG · BMP · TIFF <i>•</i> up to 12 MB</span>
+                    </label>
+                    <div class="picked-file" id="picked-file" hidden>
+                        <img id="local-preview" alt="Selected scan preview">
+                        <span class="picked-info"><strong id="picked-name"></strong><small id="picked-size"></small></span>
+                        <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected image">×</button>
+                    </div>
+                    <button class="primary-button" id="submit-button" type="submit">
+                        <span class="button-label">Run scan pipeline</span><span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <p class="privacy-note"><span aria-hidden="true">◇</span> Uploads are stored locally with the prediction preview.</p>
+                </form>
+            </article>
+
+            <aside class="panel pipeline-panel">
+                <div class="panel-heading">
+                    <div><p class="section-kicker">THE WORKFLOW</p><h2>Three focused stages</h2></div>
+                    <span class="workflow-icon" aria-hidden="true">↗</span>
+                </div>
+                <ol class="pipeline-list">
+                    <li class="pipeline-step">
+                        <span class="step-marker">01</span><span class="step-connector" aria-hidden="true"></span>
+                        <div><h3>Identify modality</h3><p>Classifies the scan as CT or MRI.</p><div class="step-tags"><span>CT</span><span>MRI</span></div></div>
+                    </li>
+                    <li class="pipeline-step">
+                        <span class="step-marker">02</span><span class="step-connector" aria-hidden="true"></span>
+                        <div><h3>Check for tumor</h3><p>Runs the matching CT or MRI detector.</p><div class="step-tags"><span>Healthy</span><span>Tumor</span></div></div>
+                    </li>
+                    <li class="pipeline-step last-step">
+                        <span class="step-marker">03</span>
+                        <div><h3>Classify MRI subtype</h3><p>Runs only when MRI is classified as Tumor.</p><div class="step-tags subtype-tags"><span>Glioma</span><span>Meningioma</span><span>Pituitary</span></div></div>
+                    </li>
+                </ol>
+            </aside>
+        </section>
+
+        {% if stages %}
+        <section class="results-section" aria-labelledby="results-title" aria-live="polite">
+            <div class="results-heading">
+                <div><p class="section-kicker">ANALYSIS COMPLETE</p><h2 id="results-title">Pipeline results</h2></div>
+                <span class="route-chip"><span class="route-dot"></span>{{ stages.modality.label }} pathway</span>
+            </div>
+            <div class="results-grid">
+                <article class="panel result-panel">
+                    <div class="result-stage">
+                        <div class="result-stage-top"><span class="result-index">01</span><span class="result-model">MODALITY MODEL</span></div>
+                        <div class="result-outcome"><span class="outcome-icon modality-icon" aria-hidden="true">⌁</span><div><small>Scan type</small><strong>{{ stages.modality.label }}</strong></div><span class="score-pill">{{ "%.1f"|format(stages.modality.score * 100) }}%</span></div>
+                        <div class="score-track" role="img" aria-label="Modality model score {{ "%.1f"|format(stages.modality.score * 100) }} percent"><span style="width: {{ (stages.modality.score * 100)|round(1) }}%"></span></div>
+                    </div>
+                    <div class="result-stage">
+                        <div class="result-stage-top"><span class="result-index">02</span><span class="result-model">{{ stages.tumor_task|replace('_', ' ')|upper }} MODEL</span></div>
+                        <div class="result-outcome"><span class="outcome-icon {% if stages.tumor.label == 'Tumor' %}tumor-icon{% else %}healthy-icon{% endif %}" aria-hidden="true">{% if stages.tumor.label == 'Tumor' %}＋{% else %}✓{% endif %}</span><div><small>Tumor check</small><strong>{{ stages.tumor.label }}</strong></div><span class="score-pill">{{ "%.1f"|format(stages.tumor.score * 100) }}%</span></div>
+                        <div class="score-track {% if stages.tumor.label == 'Tumor' %}tumor-track{% endif %}" role="img" aria-label="Tumor model score {{ "%.1f"|format(stages.tumor.score * 100) }} percent"><span style="width: {{ (stages.tumor.score * 100)|round(1) }}%"></span></div>
+                    </div>
+                    <div class="result-stage last-result-stage">
+                        <div class="result-stage-top"><span class="result-index">03</span><span class="result-model">MRI SUBTYPE MODEL</span></div>
+                        {% if stages.subtype %}
+                        <div class="result-outcome"><span class="outcome-icon subtype-icon" aria-hidden="true">✳</span><div><small>Predicted subtype</small><strong>{{ stages.subtype.label|title }}</strong></div><span class="score-pill">{{ "%.1f"|format(stages.subtype.score * 100) }}%</span></div>
+                        <div class="score-track subtype-track" role="img" aria-label="Subtype model score {{ "%.1f"|format(stages.subtype.score * 100) }} percent"><span style="width: {{ (stages.subtype.score * 100)|round(1) }}%"></span></div>
+                        {% else %}
+                        <div class="skipped-stage"><span class="skip-mark" aria-hidden="true">—</span><p>{% if stages.modality.label == 'CT' %}Not used for CT scans.{% else %}Skipped because the MRI tumor model predicted Healthy.{% endif %}</p></div>
+                        {% endif %}
+                    </div>
+                    <p class="score-caption">Scores are model softmax outputs, not calibrated probabilities or clinical confidence.</p>
+                </article>
+
+                <aside class="panel scan-panel">
+                    <div class="scan-panel-heading"><div><p class="section-kicker">YOUR IMAGE</p><h3>Uploaded scan</h3></div><span class="image-badge" aria-hidden="true">▧</span></div>
+                    {% if uploaded_image %}
+                    <div class="scan-image-wrap"><img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" alt="The scan you uploaded"></div>
+                    {% endif %}
+                    <div class="scan-footnote"><span class="scan-footnote-icon" aria-hidden="true">i</span><p>This image classifier does not locate or outline tumors.</p></div>
+                </aside>
+            </div>
+        </section>
+        {% endif %}
+
+        <footer class="page-footer">
+            <span>NEUROSCAN <i>·</i> EDUCATIONAL PROJECT</span>
+            <span>Not a medical device · Not for diagnosis</span>
+        </footer>
+    </main>
+</div>
+{% endblock %}
